@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.bootcamp'
 version = '0.0.1-SNAPSHOT'
-description = 'Manages the technology of the system '
+description = 'Manages the technology of the system'
 
 java {
 	toolchain {
@@ -25,15 +25,38 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-mongodb-reactive'
-	implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// Spring WebFlux for reactive web
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
+	
+	// R2DBC for reactive MySQL persistence
+	implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
+	runtimeOnly 'io.asyncer:r2dbc-mysql:1.1.0'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	
+	// Validation
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	
+	// MapStruct for mapping
+	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+	
+	// Swagger/OpenAPI for documentation
+	implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.3.0'
+	
+	// Lombok
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+	
+	// Testing
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'io.projectreactor:reactor-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+	// Testcontainers for integration tests
+	testImplementation 'org.testcontainers:mysql:1.19.3'
+	testImplementation 'org.testcontainers:r2dbc:1.19.3'
+	testImplementation 'org.testcontainers:junit-jupiter:1.19.3'
 }
 
 tasks.named('test') {
